@@ -1,0 +1,10 @@
+<launch>
+
+    <node 
+        pkg="ari_eyes"
+        type="ari_expression_manager.py"
+        name="ari_expression_manager"
+        output="screen">
+    </node>
+
+</launch>

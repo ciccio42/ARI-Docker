@@ -1,0 +1,7 @@
+<CycloneDDS>
+  <Domain id="any">
+    <General>
+      <NetworkInterfaceAddress>br0</NetworkInterfaceAddress>
+    </General>
+  </Domain>
+</CycloneDDS>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbubble.css">
+    <link rel="stylesheet" href="css/background.css">
+    <script type="text/javascript" src="js/script.js"></script>
+    <script type="module" src="js/socket.js"></script>
+</head>
+
+<body>
+    <div id="main">
+        <div id="left">
+            <div id="logos">
+                <img class="logo-unisa" src="css/assets/unisa_logo.png">
+                <img class="logo-mivia" src="css/assets/mivia_logo.png">
+            </div>
+            <div class="chat" id="div_state">
+                <div class="div_center" id="div_ai_icon">
+                    <img class=icon id="ai_icon" src="css/assets/ai.png">
+                </div>
+                <div class="div_center">
+                    <p class="text_font" id=state > Loading...  </p>
+                </div>
+            </div>
+            <div class="chat" id="div_detector">
+                <div class="div_center" id="div_detector_icon">
+                    <img class="icon" id="detector_icon" src="css/assets/eye.png">
+                </div>
+                <div class="div_center" >
+                    <p class="text_font" id="detector_text"> Loading... </p>
+                </div>
+            </div>
+            <div class="chat" id="div_chat">
+                <div class="top">
+                    <div class="AvatarBot">
+                    </div>
+                    <div class="InfoBot">
+                        <p class="TitleBot"> <!-- Name here --> </p>
+                    </div>
+                </div>
+                <div class="ContentChat">
+                    <div class="talk-bubble tri-right round border">
+                        <div class="talktext" id="speech_popup">
+                            <p id="username"> </p>
+                            <p id="transcript"> What's up Pepper? </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="video_feed" class="tab">
+            <img id="rtv" src="css/assets/loading.gif">
+        </div>
+    </div>
+</body>
+
+</html>

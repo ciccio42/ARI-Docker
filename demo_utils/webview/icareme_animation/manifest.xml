@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<package uuid="icareme_animation" version="0.0.0">
+  <names>
+    <name lang="en_US">ICareMe Animation</name>
+    <name lang="en_US-x-scrald">ICareMe Animation</name>
+  </names>
+  <supportedLanguages>
+    <language>en_US</language>
+  </supportedLanguages>
+  <descriptionLanguages>
+    <language>en_US</language>
+  </descriptionLanguages>
+  <contents>
+    <behaviorContent path="rps_animation">
+      <nature>interactive</nature>
+      <names>
+        <name lang="en_US">custom_anim</name>
+        <name lang="en_US-x-scrald">custom_anim</name>
+      </names>
+      <triggerSentences/>
+      <loadingResponses/>
+      <autonomous/>
+      <permissions/>
+    </behaviorContent>
+    <behaviorContent path="Hey_m">
+      <nature>interactive</nature>
+      <names>
+        <name lang="en_US">hey_m</name>
+        <name lang="en_US-x-scrald">hey_m</name>
+      </names>
+      <triggerSentences/>
+      <loadingResponses/>
+      <autonomous/>
+      <permissions/>
+    </behaviorContent>
+  </contents>
+</package>

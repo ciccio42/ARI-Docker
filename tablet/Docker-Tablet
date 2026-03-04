@@ -1,0 +1,104 @@
+# ============================================================
+# ROS1 (Noetic) + ROS2 (foxy) Bridge Container
+# Base: Ubuntu 20.04 (required for Noetic + foxy overlap)
+# ============================================================
+FROM ubuntu:20.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=UTC
+
+# ── Locale ───────────────────────────────────────────────────
+RUN apt-get update && apt-get install -y locales && \
+    locale-gen en_US en_US.UTF-8 && \
+    update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 && \
+    rm -rf /var/lib/apt/lists/*
+ENV LANG=en_US.UTF-8
+
+# ── Base utilities ────────────────────────────────────────────
+RUN apt-get update && apt-get install -y \
+    curl \
+    gnupg2 \
+    lsb-release \
+    software-properties-common \
+    build-essential \
+    cmake \
+    git \
+    python3-pip \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Add ROS1 Noetic repo ──────────────────────────────────────
+RUN sh -c 'echo "deb http://packages.ros.org/ros/ubuntu focal main" \
+      > /etc/apt/sources.list.d/ros1-latest.list' && \
+    curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc \
+      | apt-key add -
+
+# ── Install vcstool, colcon, rosdep ──────────────────────────
+# apt-get update here picks up BOTH ros1 and ros2 repos
+RUN apt-get update && apt-get install -y \
+    python3-rosdep \
+    python3-vcstool \
+    python3-colcon-common-extensions \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Install ROS1 Noetic ──────────────────────────────────────
+RUN apt-get update && apt-get install -y \
+    ros-noetic-ros-base \
+    ros-noetic-rospy \
+    ros-noetic-roscpp \
+    ros-noetic-std-msgs \
+    ros-noetic-geometry-msgs \
+    ros-noetic-sensor-msgs \
+    ros-noetic-nav-msgs \
+    ros-noetic-tf2 \
+    ros-noetic-tf2-ros \
+    python3-rosinstall \
+    python3-rosinstall-generator \
+    python3-wstool \
+    && rm -rf /var/lib/apt/lists/*
+
+
+# ── Add ROS2 foxy repo ──────────────────────────────────────
+RUN curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
+      -o /usr/share/keyrings/ros-archive-keyring.gpg && \
+    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] \
+      http://packages.ros.org/ros2/ubuntu focal main" \
+      > /etc/apt/sources.list.d/ros2.list
+
+# ── Install ROS2 foxy ──────────────────────────────────────
+RUN apt-get update && apt-get install -y \
+    ros-foxy-ros-base \
+    ros-foxy-rclcpp \
+    ros-foxy-rclpy \
+    ros-foxy-std-msgs \
+    ros-foxy-geometry-msgs \
+    ros-foxy-sensor-msgs \
+    ros-foxy-nav-msgs \
+    ros-foxy-tf2 \
+    ros-foxy-tf2-ros \
+    ros-foxy-rmw-fastrtps-cpp \
+    ros-foxy-rmw-cyclonedds-cpp \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Install ros1_bridge ──────────────────────────────────────
+RUN apt-get update && \
+    . /opt/ros/noetic/setup.sh && \
+    . /opt/ros/foxy/setup.sh && \
+    apt-get install -y ros-foxy-ros1-bridge && \
+    rm -rf /var/lib/apt/lists/*
+
+# ── Initialize rosdep ────────────────────────────────────────
+RUN rosdep init && rosdep update
+
+# ── Environment variables ────────────────────────────────────
+ENV ROS_MASTER_URI=http://localhost:11311
+ENV ROS_HOSTNAME=localhost
+ENV ROS_DOMAIN_ID=0
+ENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+
+# ── Copy entrypoint ──────────────────────────────────────────
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["dynamic_bridge", "--bridge-all-topics"]

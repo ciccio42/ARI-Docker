@@ -1,0 +1,83 @@
+body,
+button,
+input,
+select {
+  font-family: Source Sans Pro, sans-serif;
+}
+.ContentChat {
+  background: rgb(234, 238, 243);
+  width: 100%;
+  height: 77%;
+}
+
+.AvatarBot {
+  display: grid;
+  position: relative;
+  justify-content: left;
+  align-items: center;
+  width: 20%;
+}
+
+.TitleBot {
+  font-size: 160%;
+  font-weight: 600;
+  margin: 20px;
+}
+
+.AvatarBot img {
+  margin-left: 20%;
+  width: 50px;
+  height: 50px;
+}
+
+.InfoBot {
+  padding-left: 2%;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  height: 15%;
+  width: 100%;
+  box-shadow: 0 9.5px 12.7px 0 rgba(0, 0, 0, 0.05);
+}
+
+.chat {
+  background-color: white;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  border-radius: 15px;
+  margin-left: 3%;
+}
+
+#div_chat{
+  width: 95%;
+  height: 50%;
+  margin-top: auto;
+}
+
+/*******************/
+/* Text Bubble Css */
+/*******************/
+.talk-bubble {
+	margin: 10%;
+  display: inline-block;
+  position: relative;
+	width: 80%;
+	height: auto;
+	background-color: #22c55e;
+  border-radius: 20px;
+}
+
+/* talk bubble contents */
+.talktext{
+  font-family: CascadiaCode;
+  font-size: large;
+  padding: 1em;
+  text-align: left;
+  line-height: 1.5em;
+}
+.talktext p{
+  /* remove webkit p margins */
+  -webkit-margin-before: 0em;
+  -webkit-margin-after: 0em;
+}

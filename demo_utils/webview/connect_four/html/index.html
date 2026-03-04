@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza Quattro con Pepper</title>
+    <script src="js/script.js" defer></script>
+    <script type="module" src="js/socket.js"></script>
+    <link rel="stylesheet" href="css/style.css">   
+</head>
+
+<body id="body">
+    <div id="scoreboard" class="scoreboard">
+        <div>Player Score <span id="player-score" class="player-score">0</span></div>
+        <div>Pepper Score <span id="ai-score" class="ai-score">0</span></div>
+        <img id="game_mode" src="css/img/touch-screen.png">
+    </div>
+    <div class=" container">
+        <div id="player_box" class="player_box" style="display: none;">
+            <div class="player_info">
+                <div class="player_name">Player</div>
+            </div> 
+            <img id="rtvg" class="rtvg">
+        </div>
+
+        <div id="preview" class="preview"></div>
+        <div id="board">
+            <div id="result" class="result" style="display: none;">
+                <img id = "happy" class="happy" src="css/img/happy.png" style="display: none;">
+                <img id ="sad" class="sad" src="css/img/sad.png" style="display: none;">
+                <img id ="draw" class="draw" src="css/img/draw.png" style="display: none;">
+            </div>
+            <table id="column-numbers" class="table column-numbers" style="background-color: transparent;width: 100%; align-content: center; border-left: 8px solid;border-right: 8px solid; border-color:  transparent;">
+                <tr>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                    <th>7</th>
+                </tr>
+            </table>
+            <table id="table" class="table" style="margin-bottom: 15px;">
+                <tr>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                </tr>
+                <tr>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                </tr>
+                <tr>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                </tr>
+                <tr>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                </tr>
+                <tr>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                </tr>
+                <tr>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                    <td class=""></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

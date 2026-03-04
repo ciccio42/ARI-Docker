@@ -1,0 +1,71 @@
+FROM ros:humble-ros-base-jammy
+
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV ROS_DISTRO=humble
+ENV LANG=en_US.UTF-8
+ENV LC_ALL=en_US.UTF-8
+
+SHELL ["/bin/bash", "-c"]
+
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    # Build tools
+    build-essential \
+    cmake \
+    git \
+    wget \
+    curl \
+    # ROS2 tools
+    python3-colcon-common-extensions \
+    python3-rosdep \
+    python3-pip \
+    python3-setuptools \
+    python3-vcstool \
+    # Audio system (ALSA + PortAudio per PyAudio)
+    libasound2-dev \
+    portaudio19-dev \
+    libportaudio2 \
+    libportaudiocpp0 \
+    alsa-utils \
+    # USB access per ReSpeaker
+    libusb-1.0-0 \
+    libusb-1.0-0-dev \
+    udev \
+    # Utili
+    nano \
+    usbutils \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --no-cache-dir \
+    pyusb \
+    pyaudio \
+    pixel-ring \
+    click \
+    numpy \
+    scipy
+
+RUN pip3 install -U --ignore-installed transforms3d 'numpy<2.0.0,>=1.26'
+
+RUN apt update && \
+    apt install -y ros-$ROS_DISTRO-tf-transformations ros-$ROS_DISTRO-angles && \
+    apt install ros-$ROS_DISTRO-cv-bridge ros-$ROS_DISTRO-vision-opencv -y  && \
+    pip install pyttsx3 opencv-python gtts pygame  && \
+    apt install espeak-ng libespeak1 pulseaudio-utils libasound2-plugins -y
+
+WORKDIR /ros2_ws
+
+# RUN pip install cyclonedds 
+# RUN apt install ros-humble-rmw-cyclonedds-cpp -y
+# ENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+# ENV CYCLONEDDS_URI='<CycloneDDS><Domain><General><Interfaces><NetworkInterface name="br0"/></Interfaces></General></Domain></CycloneDDS>'
+ENV ROS_DOMAIN_ID=0
+
+ADD respeaker_entrypoint.sh /respeaker_entrypoint.sh
+RUN chmod +x /respeaker_entrypoint.sh
+
+RUN pip3 uninstall -y pyaudio
+RUN pip3 install --upgrade pip setuptools packaging wheel
+RUN pip3 install --no-binary :all: pyaudio
+
+ENTRYPOINT ["/respeaker_entrypoint.sh"]

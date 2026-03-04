@@ -1,0 +1,105 @@
+@font-face {
+    font-family: CascadiaCode;
+    src: url("assets/CascadiaCode.otf");
+}
+
+@font-face {
+    font-family: HelveticaNeue;
+    src: url("assets/HelveticaNeue.woff");
+}
+
+* {
+    box-sizing: border-box;
+    touch-action: none;
+    width: 100%;
+    height: 100%;
+}
+
+html, body {
+    margin: 0;
+}
+
+#username{
+    margin: 1%;
+    color: white;
+    font-weight: bold;
+    font-style: italic;
+}
+
+#main{
+    display: flex;
+}
+
+#div_text{
+    display: flex;
+    justify-content: center;   /* Centra orizzontalmente */
+    align-items: center;       /* Centra verticalmente */
+    height: 14%;             /* Altezza del container */
+}
+
+#video_feed{
+    flex-direction: column; /* Dispone gli elementi in colonna */
+    margin-top: 0%; 
+    justify-content: center;
+    align-items: center; 
+    width: 100%;
+    height: 100%;
+
+}
+
+#video_feed > img {
+    padding-right: 2%;
+    padding-top: 1%;
+    padding-bottom: 15%;
+    /*padding: 2%;*/
+    /*display: block;*/
+    width: 98%;
+    height: 98%;
+    object-fit: contain;
+}
+
+
+#left{
+    display: flex;
+    flex-direction: column;
+    width: 20%;
+    padding-bottom: 0%;
+}
+
+
+#logo{
+    display: flex;
+    height: 20%;
+    width: 100%;
+    padding-left: 10%;
+    padding-right: 10%;
+    padding-top: 3%;
+    justify-content: space-between;
+}
+
+.logo-unisa{
+  display: block;
+  max-width:80%;
+  max-height:80%;
+  width: auto;
+  height: auto;
+}
+
+@keyframes colorChange {
+    0% { color: red; }
+    33% { color: green; }
+    66% { color: blue; }
+    100% { color: rgb(255, 123, 0); }
+}
+
+#loading_text {
+    display:contents;
+    margin-top: 1%;
+    animation: colorChange 5s infinite; 
+    font-size: 5em; 
+    font-weight: bold; 
+    font-family: 'Arial', sans-serif; 
+    text-align: center;
+    
+}
+

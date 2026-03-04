@@ -1,0 +1,116 @@
+"Italian":
+  "Rules":
+    - "Al termine del conto alla rovescia mostrami la tua mossa, Inoltre puoi chiedermi se ricominciare o interrompere la partita"
+  "CountDown":
+    - "Sasso, Carta, Forbici!"
+  "Win":
+    - "Complimenti, hai vinto!"
+  "Lost":
+    - "Peccato, hai perso!"
+  "Draw":
+    - "Pareggio! Riprova"
+  "CallUser":
+    - "Hey, mostrami la tua mossa, stiamo ancora giocando!"
+  "ComeHere":
+    - "Hey, stiamo ancora giocando, torna qui!"
+  "Returned":
+    - "Hey eccoti qui, Vuoi continuare a giocare con me?"
+  "No response":
+    - "Non sono in grado di risponderti adesso. Chiedimi qualcos'altro, dai!"
+  "Think":
+    - "Ci penso un attimo"
+    - "Fammi pensare"
+    - "Aspetta, fammi riflettere"
+    - "Un attimo che ci penso bene"
+    - "Bella domanda! Ti dispiace se ci penso un poco?"
+    - "Che domanda difficile. Spero di non sbagliare." 
+    - "Ho bisogno di rifletterci. Aspetta un momento" 
+    - "L’argomento non mi e’ del tutto nuovo. Ti rispondo subito"
+    - "Sono sicura che riusciro’ a risponderti. Vediamo..."
+    - "Bene, ecco cosa so dell’argomento" 
+    - "Mi dispiacerebbe sbagliare. Lasciami riflettere"
+    - "Mi prendo un istante per riflettere."
+    - "Questa domanda mi piace molto! Ti rispondo subito."
+    - "Dammi un attimo per pensarci."
+    - "Ci rifletto un momento."
+    - "Solo un attimo, devo pensarci bene."
+    - "L'argomento non mi è del tutto sconosciuto. Risponderò subito."
+    - "Sono sicuro di poter rispondere. Vediamo..."
+    - "Ottimo. Farò del mio meglio per darti una risposta corretta."
+    - "Va bene, ecco cosa conosco sull'argomento:"
+    - "Sarebbe spiacevole sbagliare. Fammi riflettere."
+    - "Mi prendo un istante per riflettere."
+  "Ready":
+    - "Eccomi!"
+  "Look":
+    - "guardami"
+    - "guarda qui"
+    - "sono qui"
+    - "pepper sono qui"
+  "Call":
+    - "Non riesco a vederti"
+  "StartUp":
+    - "Iniziamo"
+  "Return":
+    - "Mi sono divertito!"
+  "Sure":
+    - "Sicuro di voler uscire?"
+  "Exit":
+    - "Ok bella partita"
+  "Continue":
+   - "Va bene continuiamo"
+"English":
+  "Rules":
+    - "At the end of the countdown show me your move. When the countdown ends ask me to start the game again if you want to reset the score!"
+  "CountDown":
+    - "Rock, Paper, Scissors!"
+  "Win":
+    - "Congratulations, you won!"
+  "Lost":
+    - "Too bad, you lost!"
+  "Draw":
+    - "Tie! Try again."
+  "CallUser":
+    - "Hey, show me your move, we're still playing!"
+  "ComeHere":
+    - "Hey, we're still playing, get back here!"
+  "Returned":
+    - "Hey there you are, Do you want to keep playing with me?"
+  "No response":
+    - "I can't answer you now. Ask me something else, come on!"
+  "Think":
+    - "Let me think for a moment."
+    - "Just a moment, let me think it through."
+    - "Great question! Do you mind if I take a moment to think about it?"
+    - "What a difficult question. I hope not to make a mistake."
+    - "I need to think about it. Wait a moment."
+    - "The topic is not entirely new to me. I'll respond right away."
+    - "I'm sure I'll be able to answer you. Let's see..."
+    - "Alright, here's what I know about the topic."
+    - "I would hate to be wrong. Let me think about it."
+    - "Let me take a moment to think."
+    - "I really like this question! I'll answer you right away."
+    - "Give me a moment to think about it."
+    - "I'll think on it for a moment."
+    - "Just a moment, I need to think it through."
+    - "The topic is not entirely unfamiliar to me. I'll respond right away."
+    - "I'm confident I can answer. Let's see..."
+    - "Great. I'll do my best to give you a correct answer."
+    - "Alright, here's what I know about the topic:"
+    - "It would be unfortunate to be wrong. Let me think."
+  "Ready":
+    - "I'm ready"
+  "Look":
+    - "look at me"
+  "Call":
+    - "I can't see you"
+  "StartUp":
+    - "Let's Start"
+  "Return":
+    - "It was fun!"
+  "Sure":
+    - "Do you want really to quit?"
+  "Exit":
+    - "Ok, good match"
+  "Continue":
+   - "Great, let's continue"

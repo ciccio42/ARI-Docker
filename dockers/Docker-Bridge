@@ -1,0 +1,32 @@
+FROM ros:foxy-ros1-bridge
+
+# RUN apt-get update && \
+#     apt-get install -y ros-foxy-rmw-cyclonedds-cpp
+
+# COPY cyclonedds.xml /etc/cyclonedds.xml
+
+# ENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+# ENV CYCLONEDDS_URI=file:///etc/cyclonedds.xml
+ENV ROS_DOMAIN_ID=0
+
+# make 
+WORKDIR /ros2_ws
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    python3-colcon-common-extensions \
+    python3-rosdep \
+    ros-foxy-ament-cmake-auto \
+    git
+
+RUN apt-get update && apt-get install -y ros-noetic-hri-msgs
+
+RUN mkdir -p /ros2_ws/src && \
+    cd /ros2_ws/src && \
+    git clone https://github.com/ros4hri/hri_msgs.git
+
+RUN /bin/bash -c "source /opt/ros/foxy/setup.bash && \
+    cd /ros2_ws && \
+    colcon build --packages-select hri_msgs --cmake-args -DBUILD_TESTING=OFF"
+
+WORKDIR /ros1_ws

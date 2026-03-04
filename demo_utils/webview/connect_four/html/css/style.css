@@ -1,0 +1,183 @@
+.blink {
+    animation: blink-animation 1s steps(5, start) infinite;
+    -webkit-animation: blink-animation 1s steps(5, start) infinite;
+}
+@keyframes blink-animation {
+    to {
+    visibility: hidden;
+    }
+}
+@-webkit-keyframes blink-animation {
+    to {
+    visibility: hidden;
+    }
+}
+
+
+@font-face {
+    font-family: 'SKATERDUDES';
+    src: url(../css/font/SKATERDUDES.ttf);
+}
+
+html{
+    height: 100%;
+}
+
+body {
+    background-image: url(../css/img/Background_it.png);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100%; 
+    width: 100%; 
+    box-sizing: border-box;
+    background-repeat: no-repeat;
+    background-size:cover;
+}
+
+div.container{
+    display: flex;
+    height: 70%;
+    justify-content: center;
+    align-items: center;
+}
+
+#board {
+    display: flex;
+    flex-direction: column;
+    margin-left: 5%; 
+    position: relative;
+}
+.table {
+    border-collapse: separate;
+    border-spacing: 1%;
+    background-color: #1D289B;
+    padding: 1%;
+    border-radius: 10%;
+    box-shadow: 0 0 1% rgba(0,0,0,0.5);
+}
+.table td {
+    width: 5vw;
+    height: 5vw;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0.5vw rgba(0,0,0,0.3);
+    position: relative;
+}
+.table .player {
+    background-color: red;
+}
+.table .ai {
+    background-color: yellow;
+}
+
+.preview {
+    position: absolute;
+    width: 5vw;
+    height: 5vw;
+    border-radius: 50%;
+    background-color: rgba(255, 0, 0, 0.5);
+    pointer-events: none;
+    display: none;
+    margin:0%;
+}
+
+.player_box{
+    border: 12px solid #1D289B;
+    position:relative;
+    align-content: center;
+    width: 25%;
+    height: 70%;
+    border-radius: 10%;
+    z-index:1;
+    flex-direction: column;
+}
+
+div.player_info{
+    align-content: center;
+    background-color: #1D289B;
+    width: 100%;
+    height: 15%;
+    border-top-left-radius: 5%;
+    border-top-right-radius: 5%;
+    padding-top: 2px;
+    padding-bottom: 2px;
+
+}
+
+div.player_name{
+    font-family:'SKATERDUDES';
+    background-color: transparents;
+    color: white;
+    margin-left: 27%;
+    width: 100%;
+    height: 95%;
+    font-size:x-large;
+    align-content: center;
+}
+img.sad, img.happy, img.draw{
+    width: 280px;
+    height: 280px;
+    margin-top: 10%;
+    /* visibility: hidden; */
+    display: none;
+    position: absolute;
+    z-index:2;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 11%;
+    margin-bottom: 0%;
+    font-family: 'SKATERDUDES';
+    color: white;
+    font-size: 1.5vw;
+    background-color: #1D289B;
+    padding: 10px;
+    border-radius: 10px;
+    width: 50%;
+    margin-left: 25%;
+    text-align: center;
+}
+
+.scoreboard div {
+    margin: 0 20px;
+}
+
+.scoreboard .player-score {
+    color: red;
+}
+
+.scoreboard .ai-score {
+    color: yellow;
+}
+
+img.rtvg {
+    width: 100%;
+    height: 85%;
+    border-bottom-left-radius: 9%;
+    border-bottom-right-radius: 9% ;
+    display: block;
+}
+
+div.result{
+    position: absolute; 
+    z-index: 10; 
+    display: none;
+    left: 10%;
+    top: 10%;
+}
+
+.column-numbers {
+    border-collapse: collapse; 
+}
+
+.column-numbers th {
+    font-family:'SKATERDUDES';
+    text-align: center; 
+    font-weight: bold;  
+    font-size: 18px;     
+    background-color: transparent;
+}

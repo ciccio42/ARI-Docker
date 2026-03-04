@@ -1,0 +1,31 @@
+camera_topics:
+  -
+    topic: /head_front_camera/color/camera_info  # Topic name on both ROS 1 and ROS 2
+    type: sensor_msgs/msg/CameraInfo  # Type of topic to bridge
+    queue_size: 10  # Queue size
+    direction: 1to2
+  -
+    topic: /head_front_camera/color/image_raw/compressed
+    type: sensor_msgs/msg/CompressedImage
+    queue_size: 10
+    direction: 1to2
+
+  -
+    topic: /joint_states
+    type: sensor_msgs/msg/JointState
+    queue_size: 10
+    direction: 1to2
+
+
+head_topics:
+  -  
+    topic: /head_controller/command
+    type: trajectory_msgs/msg/JointTrajectory
+    queue_size: 10
+    direction: 2to1
+
+  -  
+    topic: /ari/expression
+    type: std_msgs/msg/String
+    queue_size: 10
+    direction: 2to1

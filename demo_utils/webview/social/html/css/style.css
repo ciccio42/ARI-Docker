@@ -1,0 +1,128 @@
+@font-face {
+    font-family: CascadiaCode;
+    src: url("assets/CascadiaCode.otf");
+}
+
+@font-face {
+    font-family: HelveticaNeue;
+    src: url("assets/HelveticaNeue.woff");
+}
+
+* {
+    box-sizing: border-box;
+    touch-action: none;
+    width: 100%;
+    height: 100%;
+}
+
+html, body {
+    margin: 0;
+}
+
+#username{
+    margin: 1%;
+    color: white;
+    font-weight: bold;
+    font-style: italic;
+}
+
+#main{
+    display: flex;
+}
+
+#video_feed > img {
+    border-radius: 5%;
+    padding: 2%
+}
+
+#left{
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+    padding-bottom: 1%;
+}
+
+#logos{
+    display: flex;
+    height: 10%;
+    width: 100%;
+
+    padding-left: 10%;
+    padding-right: 10%;
+    padding-top: 3%;
+    justify-content: space-between;
+}
+
+#div_state{
+    display: flex;
+    width: 95%;
+    height: 10%;
+    margin-top: 3%;
+}
+
+.text_font{
+    display: flex;
+    font-family: CascadiaCode;
+    font-size: medium;
+    line-height: 1.3em;
+    width: auto;
+    height: auto;
+}
+
+.logo-unisa{
+  display: block;
+  max-width:80%;
+  max-height:80%;
+  width: auto;
+  height: auto;
+}
+
+.logo-mivia{
+  display: block;
+  max-width:80%;
+  max-height:80%;
+  width: auto;
+  height: auto;
+}
+
+#div_ai_icon{
+    width: 30%;
+    height: 100%;
+}
+
+#detector_icon{
+}
+
+.icon{
+    width: 100%;
+    height: 100%;
+    padding-block: 3%;
+}
+
+.div_text{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.div_center{
+    display: flex;
+    margin-left: 3%;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+#div_detector{
+    display: flex;
+    width: 95%;
+    height: 8%;
+    margin-top: 1.5em;
+}
+
+#div_detector_icon{
+    width: 30%;
+}

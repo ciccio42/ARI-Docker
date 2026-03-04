@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  ros1_bridge:
+    build:
+      context: .
+      dockerfile: Docker-Tablet
+    image: ros1_ros2_bridge:latest
+    container_name: ros1_bridge
+
+    # ── Network mode ─────────────────────────────────────────
+    # host mode lets the container reach the roscore running
+    # on the same machine without any extra networking setup.
+    network_mode: host
+
+    environment:
+      # ── ROS1: roscore is on localhost (same machine) ───────
+      - ROS_MASTER_URI=http://localhost:11311
+      - ROS_HOSTNAME=localhost
+
+      # ── ROS2 settings ──────────────────────────────────────
+      - ROS_DOMAIN_ID=0               # must match your ROS2 PC
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp  # or rmw_fastrtps_cpp
+
+    # ── Bridge mode ──────────────────────────────────────────
+    # Option A — bridge everything (easiest):
+    #command: ["dynamic_bridge", "--bridge-all-topics"]
+
+    # Option B — bridge specific topics only (more efficient):
+    # command:
+    #   - parameter_bridge
+    #   - /your_topic@std_msgs/msg/String[std_msgs/String
+    #   - /another_topic@geometry_msgs/msg/Twist[geometry_msgs/Twist
+
+    #restart: unless-stopped
+
+    # Optional: mount a CycloneDDS unicast config if DDS
+    # multicast doesn't reach your ROS2 PC (different subnet).
+    # volumes:
+    #   - ./cyclonedds.xml:/cyclonedds.xml
+    # environment:
+    #   - CYCLONEDDS_URI=file:///cyclonedds.xml
+
+    # ── MODIFICA AGGIUNTA: Mount dei volumi ──────────────────
+    volumes:
+      - ./src:/workspace/src
+      # Nota: puoi cambiare '/workspace/src' con qualsiasi percorso 
+      # di destinazione che preferisci usare dentro il container.

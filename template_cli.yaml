@@ -1,0 +1,49 @@
+rostopic pub /head_controller/command trajectory_msgs/JointTrajectory "
+header:
+  seq: 0
+  stamp:
+    secs: 0
+    nsecs: 0
+  frame_id: ''
+joint_names:
+  - head_1_joint
+  - head_2_joint
+points:
+  - positions:
+      - 0.0
+      - 0.0
+    velocities:
+      - 0.0
+      - 0.0
+    accelerations: []
+    effort: []
+    time_from_start:
+      secs: 2
+      nsecs: 0
+" --once
+
+
+
+# 
+ros2 topic pub /head_controller/command trajectory_msgs/msg/JointTrajectory "
+header:
+  stamp:
+    sec: 0
+    nanosec: 0
+  frame_id: ''
+joint_names:
+  - head_1_joint
+  - head_2_joint
+points:
+  - positions:
+      - -1.0
+      - 0.0
+    velocities:
+      - 0.0
+      - 0.0
+    accelerations: []
+    effort: []
+    time_from_start:
+      sec: 2
+      nanosec: 0
+" --once

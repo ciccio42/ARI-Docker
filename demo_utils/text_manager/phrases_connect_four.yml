@@ -1,0 +1,132 @@
+"Italian":
+  "Rules":
+    - "Ok! Adesso ti spiego come si gioca: dobbiamo allineare quattro pedine dello stesso colore in orizzontale, verticale o diagonale! A turno, inseriamo una pedina in una colonna: cadrà nella posizione più bassa disponibile. Inoltre, puoi cambiare la modalità di gioco cliccando il bottone nel tabellone dei punti. Puoi scegliere la colonna alzando il numero di dita corrispondente, oppure il touch del tablet. In qualsiasi momento, puoi chiedermi di ricominciare o interrompere la partita!"
+  "Win":
+    - "Complimenti, hai vinto!"
+  "Lost":
+    - "Peccato, hai perso!"
+  "Draw":
+    - "Pareggio! Riprova"
+  "CallUser":
+    - "Hey, mostrami la tua mossa, stiamo ancora giocando!"
+  "ComeHere":
+    - "Hey, stiamo ancora giocando, torna qui!"
+  "Returned":
+    - "Hey eccoti qui, Vuoi continuare a giocare con me?"
+  "No response":
+    - "Non sono in grado di risponderti adesso. Chiedimi qualcos'altro, dai!"
+  "Think":
+    - "Ci penso un attimo"
+    - "Fammi pensare"
+    - "Aspetta, fammi riflettere"
+    - "Un attimo che ci penso bene"
+    - "Bella domanda! Ti dispiace se ci penso un poco?"
+    - "Che domanda difficile. Spero di non sbagliare." 
+    - "Ho bisogno di rifletterci. Aspetta un momento" 
+    - "L’argomento non mi e’ del tutto nuovo. Ti rispondo subito"
+    - "Sono sicura che riusciro’ a risponderti. Vediamo..."
+    - "Bene, ecco cosa so dell’argomento" 
+    - "Mi dispiacerebbe sbagliare. Lasciami riflettere"
+    - "Mi prendo un istante per riflettere."
+    - "Questa domanda mi piace molto! Ti rispondo subito."
+    - "Dammi un attimo per pensarci."
+    - "Ci rifletto un momento."
+    - "Solo un attimo, devo pensarci bene."
+    - "L'argomento non mi è del tutto sconosciuto. Risponderò subito."
+    - "Sono sicuro di poter rispondere. Vediamo..."
+    - "Ottimo. Farò del mio meglio per darti una risposta corretta."
+    - "Va bene, ecco cosa conosco sull'argomento:"
+    - "Sarebbe spiacevole sbagliare. Fammi riflettere."
+    - "Mi prendo un istante per riflettere."
+  "Ready":
+    - "Eccomi!"
+  "Look":
+    - "guardami"
+    - "guarda qui"
+    - "sono qui"
+    - "pepper sono qui"
+  "Call":
+    - "Non riesco a vederti"
+  "StartUp":
+    - "Iniziamo"
+  "Return":
+    - "Mi sono divertito!"
+  "Sure":
+    - "Sicuro di voler uscire?"
+  "Exit":
+    - "Ok bella partita"
+  "Continue":
+   - "Va bene, ricominciamo!"
+  "StartPlay": 
+   - "Dai giochiamo! Tocca a te!"
+  "Revenge":
+   - "Dai, ti do la rivincita!"
+  "Pepper Revenge":
+   - "Ehi! Vorrei la rivincita!"
+  "Draw1":
+   - "Facciamo un'altra partita!"
+  "AskRules":
+   - "Ehi, conosci le regole di Forza 4?"
+"English":
+  "Rules":
+    - "Okay! Let me explain how to play: we need to line up four tokens of the same color either horizontally, vertically, or diagonally to win! We take turns dropping a token into a column, and it will fall to the lowest available position. You can also change the game mode by clicking the button on the scoreboard. You can select the column by raising the corresponding number of fingers or by using the tablet's touch. At any time, you can ask me to restart or stop the game!"
+  "Win":
+    - "Congratulations, you won!"
+  "Lost":
+    - "Too bad, you lost!"
+  "Draw":
+    - "Tie! Try again."
+  "CallUser":
+    - "Hey, show me your move, we're still playing!"
+  "ComeHere":
+    - "Hey, we're still playing, get back here!"
+  "Returned":
+    - "Hey there you are, Do you want to keep playing with me?"
+  "No response":
+    - "I can't answer you now. Ask me something else, come on!"
+  "Think":
+    - "Let me think for a moment."
+    - "Just a moment, let me think it through."
+    - "Great question! Do you mind if I take a moment to think about it?"
+    - "What a difficult question. I hope not to make a mistake."
+    - "I need to think about it. Wait a moment."
+    - "The topic is not entirely new to me. I'll respond right away."
+    - "I'm sure I'll be able to answer you. Let's see..."
+    - "Alright, here's what I know about the topic."
+    - "I would hate to be wrong. Let me think about it."
+    - "Let me take a moment to think."
+    - "I really like this question! I'll answer you right away."
+    - "Give me a moment to think about it."
+    - "I'll think on it for a moment."
+    - "Just a moment, I need to think it through."
+    - "The topic is not entirely unfamiliar to me. I'll respond right away."
+    - "I'm confident I can answer. Let's see..."
+    - "Great. I'll do my best to give you a correct answer."
+    - "Alright, here's what I know about the topic:"
+    - "It would be unfortunate to be wrong. Let me think."
+  "Ready":
+    - "I'm ready"
+  "Look":
+    - "look at me"
+  "Call":
+    - "I can't see you"
+  "StartUp":
+    - "Let's Start"
+  "Return":
+    - "It was fun!"
+  "Sure":
+    - "Do you want really to quit?"
+  "Exit":
+    - "Ok, good match"
+  "Continue":
+   - "Great, let's continue"
+  "StartPlay": 
+    - "Let's play! It's your turn"
+  "Revenge":
+   - "Come on, I'll give you a rematch!"
+  "Pepper Revenge":
+   - "Hey! I'd like a rematch!"
+  "Draw1":
+   - "Let's have another game!"
+  "AskRules":
+   - "Ehi, do you know the rules of Connect 4?"

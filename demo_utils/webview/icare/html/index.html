@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sasso, Carta, Forbici con Pepper</title>
+    <script src="js/script.js" defer></script>
+    <script type="module" src="js/socket.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>    
+    <div class="player_containers">
+        <div class="pepper_box">
+            <div class="pepper_info">
+                <div class="pepper_name">Pepper</div>
+                <div class="pepper_score">0</div>
+            </div>
+            <img class="pepper_prize"src="css/img/medal.svg">
+        </div>
+
+        <!-- <div class="hourglass" style="margin-left: 4%;"></div> -->
+        <div class="countdown">
+            <span class="seconds"></span>
+        </div>
+
+        <div class="player_box" style="margin-left: 2%;">
+            <div class="player_info">
+                <div class="player_score">0</div>
+                <div class="player_name">Player</div>
+            </div>
+            <img class="player_prize"src="css/img/medal.svg">
+            <img id="rtvg">
+        </div>
+    </div>
+</body>
+</html>
