@@ -414,6 +414,7 @@ class RespeakerNode(Node):
                                                 qos_profile=10)
 
     def _vad_active_callback(self, req: SetBool.Request, resp: SetBool.Response):
+        self.get_logger().info(f"Call vad-activation: {req}")
         self._is_vad_active = req.data
         self.speech_audio_buffer = str()
         self.speech_prefetch_buffer = b""
@@ -489,11 +490,19 @@ class RespeakerNode(Node):
         
         stamp = self.get_clock().now()
         is_voice = self.respeaker.is_voice()
-        doa_rad = math.radians(self.respeaker.direction - 180.0)
-        doa_rad = angles.shortest_angular_distance(
-            doa_rad, math.radians(self.doa_yaw_offset))
-        doa = math.degrees(doa_rad)
+        
+        respeaker_direction = int(self.respeaker.direction)
+        if respeaker_direction <= 90 and respeaker_direction >= 0:
+            doa_degree = self.doa_yaw_offset - respeaker_direction
+        elif respeaker_direction <= 360 and respeaker_direction > 90:
+            doa_degree = 90 + (360 - respeaker_direction) 
+        else:
+            raise ValueError(f"Doa value {respeaker_direction}")
 
+
+
+        doa_rad = math.radians(doa_degree)        
+        doa = doa_degree
         # vad
         if is_voice != self.prev_is_voice:
             self.pub_vad.publish(Bool(data=bool(is_voice)))

@@ -1,0 +1,6 @@
+<node 
+        pkg="ari_tablet"
+        type="ari_tablet_manager.py"
+        name="ari_tablet_manager"
+        output="screen">
+    </node>

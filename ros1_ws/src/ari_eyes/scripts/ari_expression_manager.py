@@ -20,7 +20,7 @@ class AriExpressionBridge(object):
     def expression_callback(self, msg):
 
         received_expr = msg.data
-        rospy.loginfo("Received expression command: %s", received_expr)
+        rospy.logdebug("Received expression command: %s", received_expr)
         
         out_msg = Expression()
         out_msg.expression = received_expr

@@ -1,0 +1,44 @@
+
+services:
+
+  ros_bridge:
+    build:
+      context: .
+      dockerfile: Docker-Bridge
+    image: ros_bridge
+    container_name: ros_bridge
+    network_mode: host
+    ipc: host
+    volumes:
+      - /home/pal/ciro_tts/ARI-Docker/src:/ros2_ws/demo_ari/src/ari_demo
+      - /home/pal/ciro_tts/ARI-Docker/ros1_ws/src:/ros1_ws/src
+    environment:
+      ROS_DOMAIN_ID: "1"
+
+  respeaker:
+    # build:
+    #   context: ../
+    #   dockerfile: dockers/Docker-Respeaker
+    image: ros2-humble-respeaker-en # this image is the one with even the english tts, for the only italian tts use : ros2-humble-respeaker
+    container_name: ros2-humble-respeaker
+    network_mode: host
+    ipc: host
+    privileged: true
+    volumes:
+      - /dev:/dev
+      # - /home/pal/ciro_tts/ARI-Docker/src:/ros2_ws/src
+      - /home/pal/ciro_tts/ARI-Docker/demo_utils:/demo_utils
+      - /home/pal/.config/pulse/cookie:/root/.config/pulse/cookie
+      - /run/user/1000/pulse:/run/user/1000/pulse
+    devices:
+      - /dev/snd
+    environment:
+      PULSE_SERVER: unix:/run/user/1000/pulse/native
+      XDG_RUNTIME_DIR: /run/user/1000
+      ROS_DOMAIN_ID: "1"
+      DEMO_LANGUAGE: English
+    group_add:
+      - audio
+      
+
+      

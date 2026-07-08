@@ -5,7 +5,7 @@ camera_topics:
     queue_size: 10  # Queue size
     direction: 1to2
   -
-    topic: /head_front_camera/color/image_raw/compressed
+    topic: /head_front_camera/image_throttle/compressed #/head_front_camera/image_throttle/compressed #/head_front_camera/color/image_raw/compressed
     type: sensor_msgs/msg/CompressedImage
     queue_size: 10
     direction: 1to2
@@ -28,4 +28,21 @@ head_topics:
     topic: /ari/expression
     type: std_msgs/msg/String
     queue_size: 10
+    direction: 2to1
+
+  -
+    topic: /ari/publish_page
+    type: std_msgs/msg/String
+    queue_size: 10
+    direction: 2to1
+
+  -
+    topic: /ari_motion_request
+    type: std_msgs/msg/String
+    queue_size: 10
+    direction: 2to1
+
+    topic: /ari/is_speaking
+    type: std_msgs/msg/Bool
+    queue_size: 1
     direction: 2to1

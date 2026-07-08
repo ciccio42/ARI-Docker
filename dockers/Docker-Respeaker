@@ -8,7 +8,6 @@ ENV LC_ALL=en_US.UTF-8
 
 SHELL ["/bin/bash", "-c"]
 
-
 RUN apt-get update && apt-get install -y --no-install-recommends \
     # Build tools
     build-essential \
@@ -61,11 +60,17 @@ WORKDIR /ros2_ws
 # ENV CYCLONEDDS_URI='<CycloneDDS><Domain><General><Interfaces><NetworkInterface name="br0"/></Interfaces></General></Domain></CycloneDDS>'
 ENV ROS_DOMAIN_ID=0
 
-ADD respeaker_entrypoint.sh /respeaker_entrypoint.sh
+ADD dockers/respeaker_entrypoint.sh /respeaker_entrypoint.sh
 RUN chmod +x /respeaker_entrypoint.sh
 
 RUN pip3 uninstall -y pyaudio
 RUN pip3 install --upgrade pip setuptools packaging wheel
 RUN pip3 install --no-binary :all: pyaudio
+RUN python3 -m pip install piper-tts pathvalidate-cli && apt install ffmpeg -y
+
+WORKDIR /ros2_ws
+COPY src /ros2_ws/src
+RUN source /opt/ros/humble/setup.bash && \
+    colcon build
 
 ENTRYPOINT ["/respeaker_entrypoint.sh"]

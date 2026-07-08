@@ -15,7 +15,7 @@ def topic_exists(topic_name: str) -> bool:
 def try_launch_head_node(context, *args, **kwargs):
     # topic_exists('/head_controller/command') and 
     # topic_exists('/robot_face/expression')
-    if topic_exists('/head_controller/command') or topic_exists('/ari/expression'):
+    if topic_exists('/head_controller/command') and topic_exists('/ari/expression')  and topic_exists('/ari/publish_page') and topic_exists('/ari/is_speaking'): # and topic_exists('/ari_motion_request'):
         return [
             ExecuteProcess(
                 cmd=[

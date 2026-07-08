@@ -1,0 +1,41 @@
+<launch>
+
+    <node 
+        pkg="ari_eyes"
+        type="ari_expression_manager.py"
+        name="ari_expression_manager"
+        output="screen">
+    </node>
+
+    <node
+        pkg="topic_tools"
+        type="throttle"
+        name="image_throttle"
+        args="messages /head_front_camera/color/image_raw/compressed 6.0 /head_front_camera/image_throttle/compressed"
+        output="screen">
+    </node>
+    
+    <node 
+        pkg="ari_tablet"
+        type="ari_tablet_manager.py"
+        name="ari_tablet_manager"
+        output="screen">
+    </node>
+
+    <node 
+        pkg="ari_head"
+        type="ari_head_reset.py"
+        name="ari_head_reset"
+        output="screen"
+        required="false"
+        respawn="false">
+    </node>
+
+    <node 
+        pkg="ari_motion"
+        type="ari_motion_manager.py"
+        name="ari_motion_manager"
+        output="screen">
+    </node>
+
+</launch>

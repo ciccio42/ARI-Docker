@@ -47,3 +47,8 @@ points:
       sec: 2
       nanosec: 0
 " --once
+
+# 
+ros2 action send_goal /AriTTSSpeak ari_tts_msg/action/Speak "{text: 'Ciao mondo', language: 'it'}"
+
+ros2 action send_goal --feedback /AriTTSSpeak ari_tts_msg/action/Speak "{text: 'Per preparare una buona pizza napoletana, inizia sciogliendo il lievito di birra in acqua tiepida. In una ciotola capiente, versa la farina e aggiungi gradualmente l acqua con il lievito, mescolando continuamente. Aggiungi il sale e un filo d olio extravergine d oliva, poi impasta energicamente per almeno dieci minuti fino ad ottenere un impasto liscio ed elastico. Lascia lievitare coperto per almeno due ore. Stendi la pasta con le mani, aggiungi la salsa di pomodoro, la mozzarella e il basilico fresco. Cuoci in forno a duecento ottanta gradi per circa novanta secondi.', language: 'it'}"

@@ -74,7 +74,7 @@ cd /path/to/folder/with/dockerfile
 **Build the image:**
 
 ```bash
-docker build -t ros2-humble-respeaker -f Docker-Respeaker .
+docker build -t ros2-humble-respeaker -f dockers/Docker-Respeaker .
 docker build -t ros_bridge -f Docker-Bridge .
 ```
 
@@ -167,18 +167,17 @@ docker run --rm \
 
 # Launch Procedure
 
-**Startup**
+**Startup - Preliminaries**
 ```bash
-# 1. Kill Rasa Server
+# 1. Kill Rasa Server and useless ros-nodes (everything except head camera, eyes-controller, web-manager)
 pkill -f rasa
-# 2. Kill useless ros-nodes (everything except head camera, eyes-controller, web-manager)
-rosnode kill
+rosnode kill /audio/respeaker_node /torso_back_camera/realsense2_camera /torso_back_camera/realsense2_camera_manager /torso_back_camera_node_doctor /torso_front_camera/realsense2_camera /torso_front_camera/realsense2_camera_manager /torso_front_camera_node_doctor /audio_from_tts_fdbk_node /eyes_from_tts_feedback_node /leds_from_tts_fdbk_node /motion_manager_from_tts_feedback_node /tts_server /hri_face_detect /hri_face_identification /hri_fullbody /hri_overlay_throttle /hri_person_manager /hri_visualization /welcome_demo /pal_laser_to_img_node /head_front_img_throttle
+systemctl --user stop pulseaudio pulseaudio.socket
 ```
 
 **Terminal 1**
 ```bash
 cd ~/ciro_tts
-# 1. Set parameters
 rosparam delete /camera_topics && rosparam delete /head_topics
 rosparam load /home/pal/ciro_tts/ARI-Docker/dockers/bridge.yaml
 ```
@@ -191,8 +190,9 @@ docker run --rm \
             --net=host \
             --ipc=host \
             -v /home/pal/ciro_tts/ARI-Docker/src:/ros2_ws/demo_ari/src/ari_demo \
-            --name ros_bridge \
-            ros_bridge bash
+            -v /home/pal/ciro_tts/ARI-Docker/ros1_ws/src:/ros1_ws/src \
+            --name ros_bridge_debug \
+            ros_bridge_debug bash
 
 cd /ros2_ws
 source /opt/ros/foxy/setup.bash
@@ -200,27 +200,27 @@ colcon build --packages-select demo_launch # 1 bridge for camera_topics + 1 brid
 source install/setup.bash 
 # ros2 run ros1_bridge parameter_bridge camera_topics &
 # ros2 run ros1_bridge parameter_bridge head_topics
+export ROS_DOMAIN_ID=1
 ros2 launch demo_launch run_bridges.launch.py 
 
-
+# open a new terminal
+docker exec -it ros_bridge_debug bash
 cd /ros1_ws
 source /opt/ros/noetic/setup.bash
 catkin_make
 source devel/setup.bash
-roslaunch ari_eyes managers.launch 
+export ROS_DOMAIN_ID=1
+roslaunch ari_manager ari_manager.launch 
 ```
 
 **Terminal 2**
 ```bash
 # 3. Launch Respeaker
-systemctl --user stop pulseaudio pulseaudio.socket
-systemctl --user disable pulseaudio pulseaudio.socket
-pulseaudio --kill
 docker run -it --rm \
     --privileged \
     --net=host \
     --ipc=host \
-    --name=ros2-humble-respeaker \
+    --name=ros2-humble-respeaker_debug \
     -v /dev:/dev \
     --device /dev/snd \
     -v ./ARI-Docker/src:/ros2_ws/src \
@@ -230,24 +230,39 @@ docker run -it --rm \
     -e PULSE_SERVER=unix:/run/user/1000/pulse/native \
     -e XDG_RUNTIME_DIR=/run/user/1000 \
     --group-add audio \
-    ros2-humble-respeaker \
+    ros2-humble-respeaker_debug \
     bash
 
+
 source /opt/ros/humble/setup.bash
-colcon build --symlink-install
-source /opt/ros/humble/setup.bash
+colcon build
 source install/setup.bash
+export ROS_DOMAIN_ID=1 
 ros2 launch respeaker_ros2 tts_launch.launch.py # Respeaker + Mapping + TTS Action Server
-```
-
-
-**Terminal 3**
-```bash
-# Move head
 ```
 
 
 # Note
 Inside container:
-- *ros1_ws*: 
-- *ros2_ws*: launch ros1_bridge in demo_launch
+- *ros1_ws*: eye controller
+- *ros2_ws*: launch ros1_bridge in demo_launchmain.py
+
+# Note for WI-FI Conncetion
+Command to install nmcli:
+- sudo apt update && sudo apt install network-manager
+
+Commands to check the connection:
+- nmcli dev status
+- nmcli dev wifi list
+
+Commands to restart the connection manager:
+- sudo dhclient -r && sudo dhclient wlan0
+- sudo systemctl restart NetworkManager
+- nmcli dev wifi list --rescan yes
+
+Commands to connect/disconnect to a wi-fi network:
+- sudo nmcli dev wifi connect "MiviaLab" bssid CC:40:D0:A1:89:DE password '2018!Mivialab'
+- sudo nmcli con down "MiviaLab"
+
+Command to check the IP address assigned by the network
+- nmcli dev show wlan0 | grep IP4.ADDRESS
