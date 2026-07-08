@@ -15,7 +15,7 @@ import os
 import rospkg
 
 
-OPENAI_API_KEY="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"
+OPENAI_API_KEY=
 TIMEOUT=5 
 MAX_ATTEMPTS = 3 
    
