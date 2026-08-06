@@ -116,7 +116,7 @@ class Handler(Node):
             # -----------------------
             # Convert raw buffer to int16 numpy array
             data_int16 = np.frombuffer(msg.data, dtype=np.int16)
-            tmp_dir = "./tmp/ros_audio"
+            tmp_dir = "/ros2_ws/src/tmp/ros_audio"
             os.makedirs(tmp_dir, exist_ok=True)
 
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
