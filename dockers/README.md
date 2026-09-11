@@ -74,7 +74,9 @@ cd /path/to/folder/with/dockerfile
 **Build the image:**
 
 ```bash
+cd /home/pal/ciro_tts/ARI-Docker
 docker build -t ros2-humble-respeaker -f dockers/Docker-Respeaker .
+cd dockers
 docker build -t ros_bridge -f Docker-Bridge .
 ```
 
@@ -234,11 +236,26 @@ docker run -it --rm \
     bash
 
 
+docker run -it --rm --privileged --network host \
+    --name ros2-humble-respeaker \
+    --entrypoint bash \
+    -v /dev:/dev \
+    -v ./ARI-Docker/demo_utils:/demo_utils \
+    -v /run/user/1000/pulse:/run/user/1000/pulse \
+    -v /home/pal/.config/pulse/cookie:/root/.config/pulse/cookie \
+    -e PULSE_SERVER=unix:/run/user/1000/pulse/native \
+    -e XDG_RUNTIME_DIR=/run/user/1000 \
+    -e DEMO_LANGUAGE=Italian \
+    ros2-humble-respeaker
+
+
+
+
 source /opt/ros/humble/setup.bash
 colcon build
 source install/setup.bash
 export ROS_DOMAIN_ID=1 
-ros2 launch respeaker_ros2 tts_launch.launch.py # Respeaker + Mapping + TTS Action Server
+ros2 launch respeaker_ros2 tts_launch.launch.py volume:=5.0 # Respeaker + Mapping + TTS Action Server
 ```
 
 

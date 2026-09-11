@@ -16,6 +16,7 @@ import subprocess
 import time
 from std_msgs.msg import String, Bool
 from ari_tts_msg.action import Speak
+from rcl_interfaces.msg import SetParametersResult
 
 
 #TODO: Parametrize model path
@@ -187,6 +188,8 @@ class TTSActionServer(Node):
         self._volume     = self.get_parameter('volume').value
         self.model_path  = self.get_parameter('model_path').value
 
+        self.add_on_set_parameters_callback(self._on_parameter_change)
+
         # Protects pygame calls — only one playback at a time
         self._playback_lock = threading.Lock()
 
@@ -240,6 +243,15 @@ class TTSActionServer(Node):
         else:
             self.get_logger().info("Sound not found")
 
+    def _on_parameter_change(self, params):
+        for param in params:
+            if param.name == 'volume':
+                if not (0.0 <= param.value <= 1.0):
+                    return SetParametersResult(successful=False, reason='volume must be between 0.0 and 1.0')
+                self._volume = param.value
+                self.get_logger().info(f'Volume updated to {self._volume}')
+        return SetParametersResult(successful=True)
+
     # ── goal / cancel ─────────────────────────────────────────────────────────
 
     def _goal_callback(self, goal_request):
@@ -268,6 +280,7 @@ class TTSActionServer(Node):
 
     def _synthesize(self, text: str, tmp_path: str) -> bool:
         """Run piper to generate the WAV file. Returns True on success."""
+        os.makedirs(os.path.dirname(tmp_path), exist_ok=True)
         piper_cmd = ["piper", "--model", self.model_path, "--output_file", tmp_path]
         try:
             process = subprocess.run(

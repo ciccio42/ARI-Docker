@@ -12,7 +12,15 @@ def generate_launch_description():
     params_yaml = os.path.join(launch_directory, "configs", "data_nodes_params.yaml")
     assert Path(params_yaml).exists(), f"{Path(params_yaml)} DOES NOT EXIST"
     
+    volume_arg = DeclareLaunchArgument(
+        'volume',
+        default_value='0.2',
+        description='TTS playback volume (0.0-1.0)'
+    )
+
     return  LaunchDescription([
+        volume_arg,
+
         #Mapping
             Node(
                 package= "respeaker_ros2", 
@@ -44,6 +52,6 @@ def generate_launch_description():
             executable='tts_action_server',
             name='ari_tts_action_server',
             output='screen',
-            parameters=[params_yaml],
+            parameters=[params_yaml, {'volume': LaunchConfiguration('volume')}],
         )
     ])
