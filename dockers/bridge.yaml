@@ -5,7 +5,7 @@ camera_topics:
     queue_size: 10  # Queue size
     direction: 1to2
   -
-    topic: /head_front_camera/image_throttle/compressed #/head_front_camera/image_throttle/compressed #/head_front_camera/color/image_raw/compressed
+    topic: /head_front_camera/color/image_raw/compressed #/head_front_camera/image_throttle/compressed #/head_front_camera/color/image_raw/compressed
     type: sensor_msgs/msg/CompressedImage
     queue_size: 10
     direction: 1to2
