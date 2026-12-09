@@ -12,8 +12,9 @@ import pyttsx3
 from gtts import gTTS
 import pygame
 import threading
-import subprocess
 import time
+import wave
+from piper import PiperVoice
 from std_msgs.msg import String, Bool
 from ari_tts_msg.action import Speak
 from rcl_interfaces.msg import SetParametersResult
@@ -188,6 +189,11 @@ class TTSActionServer(Node):
         self._volume     = self.get_parameter('volume').value
         self.model_path  = self.get_parameter('model_path').value
 
+        # Load the Piper voice once: spawning piper per sentence reloads the ONNX model (~1.8 s)
+        t0 = time.monotonic()
+        self._voice = PiperVoice.load(self.model_path)
+        self.get_logger().info(f'Piper model loaded in {time.monotonic() - t0:.2f}s: {self.model_path}')
+
         self.add_on_set_parameters_callback(self._on_parameter_change)
 
         # Protects pygame calls — only one playback at a time
@@ -279,23 +285,16 @@ class TTSActionServer(Node):
     # ── synthesis (blocking, runs in executor thread) ─────────────────────────
 
     def _synthesize(self, text: str, tmp_path: str) -> bool:
-        """Run piper to generate the WAV file. Returns True on success."""
+        """Synthesize the WAV file with the preloaded Piper voice. Returns True on success."""
         os.makedirs(os.path.dirname(tmp_path), exist_ok=True)
-        piper_cmd = ["piper", "--model", self.model_path, "--output_file", tmp_path]
         try:
-            process = subprocess.run(
-                piper_cmd,
-                input=text.encode('utf-8'),
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE
-            )
-            if process.returncode != 0:
-                err = process.stderr.decode('utf-8', errors='replace').strip()
-                self.get_logger().error(f'Piper failed (rc={process.returncode}): {err}')
-                return False
+            t0 = time.monotonic()
+            with wave.open(tmp_path, 'wb') as wav_file:
+                self._voice.synthesize_wav(text, wav_file)
+            self.get_logger().info(f'Piper synthesis: {time.monotonic() - t0:.2f}s for {len(text)} chars')
             return True
-        except FileNotFoundError:
-            self.get_logger().error('piper binary not found. Check PATH or use python3 -m piper.')
+        except Exception as e:
+            self.get_logger().error(f'Piper synthesis failed: {e}')
             return False
 
     # ── playback (non-blocking start, polled loop) ────────────────────────────

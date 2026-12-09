@@ -66,7 +66,7 @@ RUN chmod +x /respeaker_entrypoint.sh
 RUN pip3 uninstall -y pyaudio
 RUN pip3 install --upgrade pip setuptools packaging wheel
 RUN pip3 install --no-binary :all: pyaudio
-RUN python3 -m pip install piper-tts pathvalidate-cli && apt install ffmpeg -y
+RUN python3 -m pip install "piper-tts==1.8.0" pathvalidate-cli && apt install ffmpeg -y
 
 WORKDIR /ros2_ws
 COPY src /ros2_ws/src

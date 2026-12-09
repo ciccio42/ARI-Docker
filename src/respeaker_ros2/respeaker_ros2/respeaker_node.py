@@ -286,15 +286,27 @@ class RespeakerAudio():
             input_device_index=self.device_index,
         )
         
-        self.debug = False
+        self.debug = True
         if self.debug:
-            os.makedirs('./src/tmp/respeaker', exist_ok=True)
+            os.makedirs('src/respeaker_ros2/tmp', exist_ok=True)
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-            filepath = f'./src/tmp/respeaker/{timestamp}.wav'
+            filepath = f'src/respeaker_ros2/tmp/{timestamp}.wav'
             self._wav_file = wave.open(filepath, 'wb')
             self._wav_file.setnchannels(len(self.channels))
             self._wav_file.setsampwidth(2)
             self._wav_file.setframerate(self.rate)
+
+    def save_speech(self, data):
+        # one mono file per detected sentence (main channel only)
+        if not self.debug:
+            return
+        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+        filepath = f'src/respeaker_ros2/tmp/speech_{timestamp}.wav'
+        with wave.open(filepath, 'wb') as wav_file:
+            wav_file.setnchannels(1)
+            wav_file.setsampwidth(self.bitwidth)
+            wav_file.setframerate(self.rate)
+            wav_file.writeframes(data)
 
     def publish_meta(self):
         msg = MetaMic(
@@ -541,6 +553,7 @@ class RespeakerNode(Node):
             if self.speech_min_duration <= duration < self.speech_max_duration:
 
                 self.pub_speech_audio.publish(AudioData(data=buf))
+                self.respeaker_audio.save_speech(buf)
 
 def main():
     if not rclpy.ok():
